@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL — Herbranding Cisco Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#EFF2EF;
+    --paper:#FBFBF9;
+    --ink:#101826;
+    --indigo:#24406B;
+    --indigo-soft:#3A5A8C;
+    --signal:#E8823C;
+    --wire:#6FA8A0;
+    --line:rgba(16,24,38,0.12);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--mist); color:var(--ink);
+    font-family:var(--body); font-size:17px; line-height:1.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:var(--display); margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono); text-transform:uppercase; letter-spacing:.12em; font-size:.72rem;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(251,251,249,0.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .navmark{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:600; font-size:1.05rem;}
+  .navlinks{display:flex; gap:28px;}
+  .navlinks a{font-family:var(--display); font-size:.86rem; text-decoration:none; color:var(--indigo); opacity:.75;}
+  .navlinks a:hover{opacity:1;}
+  @media (max-width:760px){.navlinks{display:none;}}
+
+  /* SIGNAL MARK (SVG logomark used throughout) */
+  .signalmark{width:28px; height:28px; flex-shrink:0;}
+  .signalmark .n{fill:var(--indigo);}
+  .signalmark .p{fill:var(--signal);}
+
+  /* HERO */
+  header.hero{padding:120px 0 90px; position:relative; overflow:hidden;}
+  .eyebrow{color:var(--signal); margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--signal); display:inline-block;}
+  h1.title{font-size:clamp(2.6rem,6vw,4.6rem); font-weight:600; color:var(--indigo); max-width:14ch;}
+  h1.title em{font-style:normal; color:var(--signal);}
+  .hero p.lede{font-family:var(--body); font-size:1.25rem; max-width:52ch; margin-top:26px; color:#33455f;}
+  .hero-meta{display:flex; gap:40px; margin-top:56px; flex-wrap:wrap;}
+  .hero-meta div span{display:block;}
+  .hero-meta .mono{color:var(--indigo-soft); margin-bottom:6px;}
+  .hero-meta .val{font-family:var(--display); font-size:1.05rem; color:var(--ink);}
+
+  .heroviz{position:absolute; right:-60px; top:60px; width:520px; height:520px; opacity:.9;}
+  @media (max-width:1000px){.heroviz{display:none;}}
+  .pulse{stroke-dasharray:6 10; animation:dash 3.2s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-160;}}
+
+  /* SECTION SCAFFOLD */
+  section{padding:110px 0; border-top:1px solid var(--line);}
+  section.dark{background:var(--indigo); color:var(--mist);}
+  section.dark h2, section.dark h3{color:var(--paper);}
+  section.dark .line{background:rgba(251,251,249,0.18);}
+  .phase{display:flex; gap:18px; align-items:baseline; margin-bottom:16px;}
+  .phase .num{font-family:var(--mono); color:var(--signal); font-size:.85rem;}
+  .phase h2{font-size:clamp(1.9rem,3.4vw,2.7rem); color:var(--indigo);}
+  section.dark .phase h2{color:var(--paper);}
+  .kicker{max-width:62ch; color:#3d5170; font-size:1.05rem; margin-bottom:56px;}
+  section.dark .kicker{color:#c9d4e6;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  @media (max-width:860px){.grid2,.grid3,.grid4{grid-template-columns:1fr;}}
+
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:2px; padding:28px 30px;}
+  section.dark .card{background:rgba(251,251,249,0.06); border-color:rgba(251,251,249,0.18);}
+  .card h4{font-size:1.02rem; color:var(--indigo); margin-bottom:10px;}
+  section.dark .card h4{color:var(--paper);}
+  .card ul{margin:0; padding-left:18px;}
+  .card li{margin-bottom:6px;}
+
+  table{width:100%; border-collapse:collapse; margin-top:10px;}
+  th,td{text-align:left; padding:14px 16px; border-bottom:1px solid var(--line); font-size:.95rem; vertical-align:top;}
+  th{font-family:var(--display); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--indigo-soft);}
+
+  blockquote{
+    font-family:var(--display); font-size:1.5rem; font-weight:500; color:var(--indigo);
+    border-left:3px solid var(--signal); padding-left:24px; margin:0;
+  }
+  section.dark blockquote{color:var(--paper);}
+
+  /* moodboard / style tile */
+  .styletile{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-top:34px;}
+  .swatch{aspect-ratio:1; border-radius:2px; display:flex; align-items:flex-end; padding:10px; font-family:var(--mono); font-size:.62rem; color:#fff;}
+  @media (max-width:760px){.styletile{grid-template-columns:repeat(3,1fr);}}
+
+  .msg-examples{display:flex; flex-direction:column; gap:22px; margin-top:20px;}
+  .msg-examples .item{display:grid; grid-template-columns:140px 1fr; gap:22px; align-items:baseline;}
+  @media (max-width:700px){.msg-examples .item{grid-template-columns:1fr;}}
+
+  /* color palette */
+  .palette{display:grid; grid-template-columns:repeat(6,1fr); gap:0; border:1px solid var(--line); margin-top:30px;}
+  .pal{padding:28px 16px 16px; min-height:150px; display:flex; flex-direction:column; justify-content:flex-end;}
+  .pal .name{font-family:var(--display); font-size:.85rem; font-weight:600;}
+  .pal .hex{font-family:var(--mono); font-size:.72rem; opacity:.85; margin-top:4px;}
+  @media (max-width:860px){.palette{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:520px){.palette{grid-template-columns:repeat(2,1fr);}}
+
+  .typespec{margin-top:20px;}
+  .typespec .row{display:flex; align-items:baseline; gap:26px; padding:20px 0; border-bottom:1px solid var(--line);}
+  .typespec .lbl{width:160px; flex-shrink:0;}
+  .display-xl{font-family:var(--display); font-size:3.2rem; font-weight:600; color:var(--indigo); line-height:1;}
+  .body-xl{font-family:var(--body); font-size:1.6rem; color:var(--ink);}
+  .mono-xl{font-family:var(--mono); font-size:1.05rem; color:var(--indigo);}
+
+  .principle{padding:26px 0; border-top:1px solid rgba(251,251,249,0.18);}
+  .principle .n{font-family:var(--mono); color:var(--signal); font-size:.78rem;}
+  .principle h4{font-size:1.25rem; margin:10px 0 8px;}
+
+  /* mockups (archetypes) */
+  .mock{background:var(--paper); border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+  .mock .cap{padding:10px 16px; font-family:var(--mono); font-size:.66rem; color:var(--indigo-soft); border-top:1px solid var(--line);}
+
+  .m-card{aspect-ratio:1.58; background:var(--indigo); position:relative; padding:24px;}
+  .m-card .co{position:absolute; bottom:22px; left:24px; color:var(--paper); font-family:var(--display); font-weight:600;}
+  .m-card .role{position:absolute; bottom:22px; right:24px; color:var(--wire); font-family:var(--mono); font-size:.6rem; text-align:right;}
+
+  .m-web{aspect-ratio:1.5; background:var(--mist); padding:18px; position:relative;}
+  .m-web .bar{display:flex; gap:6px; margin-bottom:14px;}
+  .m-web .bar span{width:7px; height:7px; border-radius:50%; background:var(--line);}
+  .m-web h5{font-family:var(--display); color:var(--indigo); font-size:1.05rem; max-width:16ch; line-height:1.15;}
+  .m-web .btn{margin-top:14px; display:inline-block; background:var(--signal); color:#fff; font-family:var(--mono); font-size:.6rem; padding:7px 12px;}
+
+  .m-social{aspect-ratio:1; background:var(--indigo); display:flex; flex-direction:column; justify-content:space-between; padding:20px;}
+  .m-social .txt{color:var(--paper); font-family:var(--display); font-size:1.1rem; max-width:14ch;}
+
+  .m-slide{aspect-ratio:1.78; background:var(--paper); padding:26px; display:flex; flex-direction:column; justify-content:center;}
+  .m-slide h5{font-family:var(--display); color:var(--indigo); font-size:1.4rem;}
+  .m-slide .sub{font-family:var(--mono); font-size:.62rem; color:var(--signal); margin-top:8px;}
+
+  .m-icon{aspect-ratio:1; background:var(--mist); display:flex; align-items:center; justify-content:center;}
+  .m-icon svg{width:46%;}
+
+  .m-sign{aspect-ratio:1.78; background:var(--ink); display:flex; align-items:center; padding:26px; gap:16px;}
+  .m-sign span.t{color:var(--paper); font-family:var(--display); font-size:1.1rem;}
+
+  footer{padding:70px 0; text-align:center;}
+  footer .mono{color:var(--indigo-soft);}
+
+  .backline{position:relative;}
+  .backline::after{
+    content:""; position:absolute; left:0; right:0; top:50%; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+    z-index:-1;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="navmark">
+      <svg class="signalmark" viewBox="0 0 28 28"><circle class="n" cx="14" cy="14" r="3"/><circle class="p" cx="6" cy="6" r="2.4"/><circle class="p" cx="22" cy="6" r="2.4"/><circle class="p" cx="6" cy="22" r="2.4"/><circle class="p" cx="22" cy="22" r="2.4"/><line x1="14" y1="14" x2="6" y2="6" stroke="#24406B" stroke-width="1.4"/><line x1="14" y1="14" x2="22" y2="6" stroke="#24406B" stroke-width="1.4"/><line x1="14" y1="14" x2="6" y2="22" stroke="#24406B" stroke-width="1.4"/><line x1="14" y1="14" x2="22" y2="22" stroke="#24406B" stroke-width="1.4"/></svg>
+      SIGNAL — een herbranding van Cisco
+    </div>
+    <div class="navlinks">
+      <a href="#foundation">01 Foundation</a>
+      <a href="#language">02 Brand Language</a>
+      <a href="#system">03 Brand System</a>
+      <a href="#rollout">04 Rollout</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="heroviz" viewBox="0 0 520 520">
+    <circle cx="120" cy="120" r="4" fill="#E8823C"/>
+    <circle cx="380" cy="90" r="4" fill="#24406B"/>
+    <circle cx="440" cy="320" r="4" fill="#6FA8A0"/>
+    <circle cx="200" cy="420" r="4" fill="#24406B"/>
+    <circle cx="60" cy="300" r="4" fill="#E8823C"/>
+    <circle cx="300" cy="250" r="6" fill="#101826"/>
+    <path class="pulse" d="M120,120 L300,250" stroke="#24406B" stroke-width="1.4" fill="none"/>
+    <path class="pulse" d="M380,90 L300,250" stroke="#24406B" stroke-width="1.4" fill="none"/>
+    <path class="pulse" d="M440,320 L300,250" stroke="#24406B" stroke-width="1.4" fill="none"/>
+    <path class="pulse" d="M200,420 L300,250" stroke="#24406B" stroke-width="1.4" fill="none"/>
+    <path class="pulse" d="M60,300 L300,250" stroke="#24406B" stroke-width="1.4" fill="none"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow mono">Herexamen branding — herbranding van een bestaand tech bedrijf</div>
+    <h1 class="title">Cisco wordt <em>SIGNAL</em>.<br>Onzichtbare infrastructuur, zichtbare impact.</h1>
+    <p class="lede">Een volledig herbrandingstraject voor Cisco Systems, Inc. — van strategisch fundament tot brand system en rollout. Dit document ís de brand guide: elke ontwerpkeuze hieronder is meteen zichtbaar toegepast.</p>
+    <div class="hero-meta">
+      <div><span class="mono">Opdrachtgever</span><span class="val">Cisco Systems, Inc.</span></div>
+      <div><span class="mono">Sector</span><span class="val">Netwerken, security & AI-infrastructuur</span></div>
+      <div><span class="mono">HQ</span><span class="val">San Jose, Californië — opgericht 1984</span></div>
+      <div><span class="mono">Type opdracht</span><span class="val">Volledige herbranding (self-initiated)</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 FOUNDATION ============ -->
+<section id="foundation">
+  <div class="wrap">
+    <div class="phase"><span class="num mono">Fase 01</span><h2>Foundation</h2></div>
+    <p class="kicker">Voor er één lijn getekend wordt, brengen we de organisatie, haar context en haar concurrentieveld in kaart. Dit fundament bepaalt of de latere creatieve keuzes verdedigbaar zijn.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Structuur van de organisatie</h4>
+        <p>Cisco Systems, Inc. is een beursgenoteerd (NASDAQ: CSCO) technologieconglomeraat, opgericht in 1984 door Leonard Bosack en Sandy Lerner, twee informatici verbonden aan Stanford University. Het bedrijf telt wereldwijd tienduizenden werknemers en is georganiseerd rond vier kernpijlers: Networking (routers, switches, Catalyst/Nexus), Security (Cisco Secure, Duo, Splunk), Collaboration (Webex) en Observability. CEO en voorzitter is Chuck Robbins; Jeetu Patel leidt als President & Chief Product Officer de productvisie richting AI-infrastructuur.</p>
+      </div>
+      <div class="card">
+        <h4>Stakeholders</h4>
+        <ul>
+          <li>IT-departementen &amp; netwerkbeheerders (dagelijkse gebruiker)</li>
+          <li>CIO's &amp; CISO's (budgethouders, risico-eigenaars)</li>
+          <li>Channel partners &amp; system integrators (verkoopkanaal)</li>
+          <li>Developers &amp; platform-teams (API's, automatisering)</li>
+          <li>Aandeelhouders &amp; analisten</li>
+          <li>Eigen medewerkers wereldwijd</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Doelstellingen &amp; visie</h4>
+        <p>Cisco positioneert zich expliciet als de partner die de netwerkinfrastructuur levert waarop bedrijven AI kunnen inzetten: veilig, schaalbaar en betrouwbaar. Recente kwartaalcijfers tonen groeiende omzet uit AI-infrastructuur bij hyperscalers, naast de kernactiviteit in enterprise-netwerken en security. Duurzaamheid (netto-nul ambities) en het samenbrengen van networking + security + observability tot één platform zijn strategische speerpunten.</p>
+      </div>
+      <div class="card">
+        <h4>Bestaande merkuitingen</h4>
+        <p>Het huidige merk steunt op "Cisco Blue", een custom typeface (Cisco Sans) en een opeenvolging van taglines — van <em>"Tomorrow Starts Here"</em> over <em>"There's Never Been a Better Time"</em> tot <em>"The Bridge to Possible"</em>. Visueel oogt het merk correct, technisch en betrouwbaar, maar ook generiek-corporate: blauw-wit, cleane sans-serif, weinig onderscheidend van directe concurrenten binnen enterprise IT.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px" class="card">
+      <h4>Markt &amp; trends</h4>
+      <div class="grid3">
+        <div><strong>AI-infrastructuur</strong><p style="margin:6px 0 0">Explosieve vraag naar netwerken die AI-workloads aankunnen; netwerk wordt weer een strategisch gespreksonderwerp op C-level in plaats van "bekabeling op de achtergrond".</p></div>
+        <div><strong>Cybersecurity-dreiging</strong><p style="margin:6px 0 0">Toenemende, complexere aanvallen duwen networking en security dichter naar elkaar toe — één geïntegreerd platform in plaats van losse tools.</p></div>
+        <div><strong>Hybride werken</strong><p style="margin:6px 0 0">Collaboration-tools (Webex) concurreren rechtstreeks met Microsoft Teams en moeten zich onderscheiden op vertrouwen en integratie met de rest van het netwerk.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px" class="card">
+      <h4>Concurrentieanalyse</h4>
+      <table>
+        <tr><th>Speler</th><th>Positionering</th><th>Merkindruk</th></tr>
+        <tr><td>Juniper Networks (HPE)</td><td>AI-driven networking, technisch-nauwkeurig</td><td>Kil, ingenieursgericht</td></tr>
+        <tr><td>Arista Networks</td><td>Hoogperformante datacenter-switching</td><td>Nuchter, prestatiegedreven</td></tr>
+        <tr><td>Palo Alto Networks</td><td>Cybersecurity-platform, "next-gen"</td><td>Zelfverzekerd, donker-premium</td></tr>
+        <tr><td>Microsoft (Teams/Azure)</td><td>Alles-in-één cloud- &amp; werkplatform</td><td>Toegankelijk, vriendelijk, breed</td></tr>
+        <tr><td>Huawei</td><td>Prijs-competitief, wereldwijde infrastructuur</td><td>Schaal, geopolitiek beladen</td></tr>
+      </table>
+      <p style="margin-top:16px; color:#3d5170">Conclusie: bijna elke concurrent communiceert vanuit techniek of schaal. De open ruimte ligt bij een merk dat infrastructuur menselijk durft te maken — zonder aan geloofwaardigheid in te boeten.</p>
+    </div>
+
+    <div style="margin-top:56px">
+      <span class="mono" style="color:var(--indigo-soft)">Brand brief</span>
+      <blockquote style="margin-top:16px">Cisco bouwt al veertig jaar de onzichtbare ruggengraat van het internet. Nu het netwerk weer zichtbaar strategisch wordt — als drager van AI — moet ook het merk zichtbaar worden: minder klinisch-corporate, meer een stem die zegt wat het netwerk daadwerkelijk mogelijk maakt voor mensen.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 BRAND LANGUAGE ============ -->
+<section id="language" class="dark">
+  <div class="wrap">
+    <div class="phase"><span class="num mono">Fase 02</span><h2>Brand Language</h2></div>
+    <p class="kicker">Eén kernidee waar elke uiting aan opgehangen wordt, vertaald naar look &amp; feel, tone of voice en messaging.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:1.3rem; margin-bottom:14px;">Core idea</h3>
+        <p style="max-width:48ch">Onder de noemer <strong>SIGNAL</strong> herpositioneren we Cisco van "leverancier van netwerkapparatuur" naar <em>de partner die ruwe verbinding omzet in betekenisvol signaal</em> — voor mensen, machines en AI-systemen. Elke laag van het merk (kleur, typografie, beeld, taal) verbeeldt dat principe: van chaotische ruis naar helder, betrouwbaar signaal.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.3rem; margin-bottom:14px;">Look &amp; feel</h3>
+        <p style="max-width:48ch">Weg van klinisch corporate-blauw-op-wit. SIGNAL combineert een diep, gezaghebbend indigo (stabiliteit, vertrouwen) met een warme signaalkleur die energie en menselijke aandacht toevoegt. De beeldtaal vervangt strakke grids door organische, vloeiende signaallijnen — netwerktopologie die ademt in plaats van star raster.</p>
+      </div>
+    </div>
+
+    <div class="styletile">
+      <div class="swatch" style="background:#24406B">Indigo</div>
+      <div class="swatch" style="background:#E8823C">Signal</div>
+      <div class="swatch" style="background:#6FA8A0">Wire</div>
+      <div class="swatch" style="background:#101826">Ink</div>
+      <div class="swatch" style="background:#3A5A8C">Indigo Soft</div>
+      <div class="swatch" style="background:#EFF2EF; color:#101826">Mist</div>
+    </div>
+
+    <div style="margin-top:70px">
+      <h3 style="font-size:1.3rem; margin-bottom:8px;">Tone &amp; voice</h3>
+      <p class="kicker" style="margin-bottom:26px">Zelfverzekerd zonder arrogant te zijn. Precies zonder droog te worden. Menselijk zonder buzzwoorden.</p>
+      <div class="msg-examples">
+        <div class="item">
+          <span class="mono" style="color:var(--wire)">Productlancering</span>
+          <p style="margin:0; font-size:1.15rem">"Meer bandbreedte lost niets op als niemand het verkeer begrijpt. Dit is het netwerk dat wél weet wat erdoorheen stroomt."</p>
+        </div>
+        <div class="item">
+          <span class="mono" style="color:var(--wire)">Security-melding</span>
+          <p style="margin:0; font-size:1.15rem">"We zagen het aankomen voor het schade kon aanrichten. Dat is precies waarvoor dit systeem gebouwd is."</p>
+        </div>
+        <div class="item">
+          <span class="mono" style="color:var(--wire)">Enterprise sales</span>
+          <p style="margin:0; font-size:1.15rem">"Uw netwerk is geen kostenpost. Het is de plek waar uw AI-strategie slaagt of faalt."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 BRAND SYSTEM ============ -->
+<section id="system">
+  <div class="wrap">
+    <div class="phase"><span class="num mono">Fase 03</span><h2>Brand System</h2></div>
+    <p class="kicker">Het samenhangende systeem van componenten dat het concept tastbaar maakt: principes, beeldtaal, kleur, typografie en visuele elementen.</p>
+
+    <h3 style="font-size:1.1rem; color:var(--indigo); margin-bottom:20px;">Designprincipes</h3>
+    <div class="grid4">
+      <div class="card"><h4>Signaal boven ruis</h4><p style="margin:0; font-size:.95rem">Elke uiting kiest bewust wat weggelaten wordt. Witruimte is functioneel, geen restruimte.</p></div>
+      <div class="card"><h4>Vloeiende precisie</h4><p style="margin:0; font-size:.95rem">Rechte, technische structuur gecombineerd met organische verbindingslijnen — nooit puur star, nooit puur decoratief.</p></div>
+      <div class="card"><h4>Warme autoriteit</h4><p style="margin:0; font-size:.95rem">Vertrouwen komt niet van afstandelijkheid maar van duidelijkheid. Menselijke toon, technische onderbouwing.</p></div>
+      <div class="card"><h4>Één signaalkleur</h4><p style="margin:0; font-size:.95rem">Amber-koper wordt spaarzaam ingezet — alleen voor wat er nú toe doet: actie, alert, accent.</p></div>
+    </div>
+
+    <div style="margin-top:70px" class="grid2">
+      <div>
+        <h3 style="font-size:1.1rem; color:var(--indigo); margin-bottom:14px;">Beeldtaal</h3>
+        <p>De topologie van een netwerk — knooppunten, verbindingen, signaalpulsen — vormt de visuele grondtoon. In plaats van stockfoto's van serverruimtes of generieke "mensen-rond-een-laptop"-beelden, gebruikt SIGNAL geabstraheerde lijnvoeringen die daadwerkelijke datastromen verbeelden: nooit willekeurig, altijd een lijn die ergens naartoe leidt.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem; color:var(--indigo); margin-bottom:14px;">Visuele elementen</h3>
+        <p>Het nieuwe logomark (rechtsboven in de navigatie) toont vier knooppunten die samenkomen in één centraal punt — het signaal dat ontstaat uit meerdere bronnen. Dit knooppunt-motief keert overal terug: als iconografie, als sectiemarkering, als subtiele pulserende lijn bij overgangen.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:70px">
+      <h3 style="font-size:1.1rem; color:var(--indigo); margin-bottom:8px;">Kleurenpalet</h3>
+      <div class="palette">
+        <div class="pal" style="background:#24406B; color:#fff"><span class="name">Indigo</span><span class="hex">#24406B — primair</span></div>
+        <div class="pal" style="background:#E8823C; color:#101826"><span class="name">Signal</span><span class="hex">#E8823C — accent</span></div>
+        <div class="pal" style="background:#6FA8A0; color:#101826"><span class="name">Wire</span><span class="hex">#6FA8A0 — secundair</span></div>
+        <div class="pal" style="background:#101826; color:#fff"><span class="name">Ink</span><span class="hex">#101826 — tekst/dark</span></div>
+        <div class="pal" style="background:#3A5A8C; color:#fff"><span class="name">Indigo Soft</span><span class="hex">#3A5A8C — ondersteunend</span></div>
+        <div class="pal" style="background:#EFF2EF; color:#101826"><span class="name">Mist</span><span class="hex">#EFF2EF — achtergrond</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:70px">
+      <h3 style="font-size:1.1rem; color:var(--indigo); margin-bottom:8px;">Typografie</h3>
+      <div class="typespec">
+        <div class="row"><span class="lbl mono">Display</span><span class="display-xl">Space Grotesk</span></div>
+        <div class="row"><span class="lbl mono">Body</span><span class="body-xl">Source Serif 4 — voor leesbare, menselijke lopende tekst.</span></div>
+        <div class="row"><span class="lbl mono">Data / utility</span><span class="mono-xl">IBM Plex Mono — labels, specs, techniche data</span></div>
+      </div>
+      <p style="margin-top:18px; color:#3d5170; max-width:60ch">De combinatie van een geometrisch-technische kopletter met een warme, humanistische serif voor body-tekst verbeeldt letterlijk het kernidee: machine-precisie in de koppen, menselijke toon in de tekst eronder.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 ROLLOUT ============ -->
+<section id="rollout" class="dark">
+  <div class="wrap">
+    <div class="phase"><span class="num mono">Fase 04</span><h2>Rollout</h2></div>
+    <p class="kicker">Archetypes: toepassingen die aansluiten bij hoe Cisco daadwerkelijk communiceert — enterprise sales, developer-facing product, interne signage. Enkel voorbeelden die de branding optimaal laten renderen.</p>
+
+    <div class="grid3">
+      <div class="mock">
+        <div class="m-card">
+          <svg width="30" height="30" viewBox="0 0 28 28" style="position:absolute; top:22px; left:24px;"><circle fill="#E8823C" cx="14" cy="14" r="3"/><circle fill="#fff" cx="6" cy="6" r="2"/><circle fill="#fff" cx="22" cy="6" r="2"/><circle fill="#fff" cx="6" cy="22" r="2"/><circle fill="#fff" cx="22" cy="22" r="2"/></svg>
+          <span class="co">SIGNAL</span>
+          <span class="role">JEETU PATEL<br>PRESIDENT, CHIEF PRODUCT OFFICER</span>
+        </div>
+        <div class="cap">Businesscard — enterprise leiderschap</div>
+      </div>
+
+      <div class="mock">
+        <div class="m-web">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <h5>Het netwerk dat weet wat erdoorheen stroomt.</h5>
+          <span class="btn">ONTDEK SIGNAL</span>
+        </div>
+        <div class="cap">Website hero — productlancering</div>
+      </div>
+
+      <div class="mock">
+        <div class="m-social">
+          <span class="mono" style="color:var(--wire)">WEBEX × SIGNAL</span>
+          <span class="txt">Vergaderingen die het netwerk zelf beveiligt.</span>
+        </div>
+        <div class="cap">Social template — LinkedIn</div>
+      </div>
+
+      <div class="mock">
+        <div class="m-slide">
+          <h5>State of the Network 2027</h5>
+          <span class="sub">CISCO × SIGNAL — JAARLIJKS AI-INFRASTRUCTUURRAPPORT</span>
+        </div>
+        <div class="cap">Presentatie — cover slide</div>
+      </div>
+
+      <div class="mock">
+        <div class="m-icon">
+          <svg viewBox="0 0 28 28"><circle fill="#24406B" cx="14" cy="14" r="3"/><circle fill="#E8823C" cx="6" cy="6" r="2.4"/><circle fill="#E8823C" cx="22" cy="6" r="2.4"/><circle fill="#E8823C" cx="6" cy="22" r="2.4"/><circle fill="#E8823C" cx="22" cy="22" r="2.4"/><line x1="14" y1="14" x2="6" y2="6" stroke="#24406B" stroke-width="1.2"/><line x1="14" y1="14" x2="22" y2="6" stroke="#24406B" stroke-width="1.2"/><line x1="14" y1="14" x2="6" y2="22" stroke="#24406B" stroke-width="1.2"/><line x1="14" y1="14" x2="22" y2="22" stroke="#24406B" stroke-width="1.2"/></svg>
+        </div>
+        <div class="cap">App-icoon — Webex / Secure</div>
+      </div>
+
+      <div class="mock">
+        <div class="m-sign">
+          <svg width="34" height="34" viewBox="0 0 28 28"><circle fill="#E8823C" cx="14" cy="14" r="3"/><circle fill="#fff" cx="6" cy="6" r="2"/><circle fill="#fff" cx="22" cy="6" r="2"/><circle fill="#fff" cx="6" cy="22" r="2"/><circle fill="#fff" cx="22" cy="22" r="2"/></svg>
+          <span class="t">Datacenter Noord — Zone B</span>
+        </div>
+        <div class="cap">Interne signage — facilities</div>
+      </div>
+    </div>
+
+    <div style="margin-top:70px" class="grid2">
+      <div class="card">
+        <h4>Brand guide — formaat</h4>
+        <p style="margin:0">Dit document ís de brand guide: elke sectie (Foundation → Brand Language → Brand System → Rollout) is meteen visueel toegepast in plaats van enkel beschreven. Aanlevering als leesbare, zelfstandige HTML-pagina — te openen via URL, zonder installatie of externe software.</p>
+      </div>
+      <div class="card">
+        <h4>Waarom deze archetypes en niet meer</h4>
+        <p style="margin:0">Cisco communiceert voornamelijk B2B: naar IT-beslissers, developers en interne teams. Consumentgerichte toepassingen (bv. verpakking, retail) zijn bewust weggelaten — ze passen niet bij hoe dit bedrijf daadwerkelijk naar de wereld communiceert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">SIGNAL — een herbrandingsvoorstel voor Cisco Systems, Inc.</span><br>
+    <span class="mono" style="color:var(--indigo-soft)">Ontwikkeld als AI-gestuurde branding-oefening — geen officiële uiting van Cisco Systems, Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>
